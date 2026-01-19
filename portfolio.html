@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>作品展示 | NOMNOW</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', '微软雅黑', sans-serif;
+    background-color: #FFF9F0;
+    color: #8B4513;
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.rounded-font {
+    font-family: 'Microsoft YaHei', '微软雅黑', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+/* 主菜单页面 */
+.main-menu {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 10% 80px;
+}
+
+.menu-title {
+    text-align: center;
+    font-size: 3.5rem;
+    color: #FF8C42;
+    margin-bottom: 80px;
+    text-shadow: 3px 3px 0 #FFC87C;
+}
+
+.module-entries {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.module-entry {
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(139, 69, 19, 0.15);
+    transition: all 0.4s;
+    border: 4px solid #FFC87C;
+    position: relative;
+    cursor: pointer;
+}
+
+.module-entry:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 0 25px 50px rgba(139, 69, 19, 0.25);
+}
+
+.module-thumbnail {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-bottom: 5px solid #FFC87C;
+}
+
+.module-preview {
+    padding: 30px;
+    text-align: center;
+}
+
+.module-preview h2 {
+    color: #FF8C42;
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.module-preview p {
+    color: #8B4513;
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+}
+
+.enter-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background: linear-gradient(to right, #FFC87C, #FF8C42);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.enter-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(139, 69, 19, 0.3);
+}
+
+/* 详情页通用样式 */
+.detail-page {
+    min-height: 100vh;
+    padding: 100px 10% 80px;
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.detail-page.active {
+    display: block;
+}
+
+.back-btn {
+    position: fixed;
+    top: 100px;
+    left: 30px;
+    z-index: 100;
+    padding: 12px 25px;
+    background: linear-gradient(to right, #FFC87C, #FF8C42);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(139, 69, 19, 0.3);
+    transition: all 0.3s;
+}
+
+.back-btn:hover {
+    transform: translateX(-5px);
+    box-shadow: 0 8px 20px rgba(139, 69, 19, 0.4);
+}
+
+.detail-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.detail-title {
+    font-size: 3.2rem;
+    color: #FF8C42;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0 #FFC87C;
+}
+
+.detail-subtitle {
+    font-size: 1.4rem;
+    color: #A0522D;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* 一芝详情页 */
+.yizhi-story {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 50px;
+    border: 3px solid #FFC87C;
+    text-align: center;
+}
+
+/* 一芝翻书效果 */
+.yizhi-book-container {
+    width: 100%;
+    max-width: 1000px;
+    height: 700px;
+    margin: 50px auto;
+    position: relative;
+    perspective: 1500px;
+}
+
+.yizhi-book-3d {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+}
+
+.yizhi-page-3d {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: #FFF9F0;
+    border-radius: 5px 15px 15px 5px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1),
+                inset 0 0 30px rgba(139, 69, 19, 0.05);
+    transform-origin: left center;
+    transition: transform 1.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+    transform-style: preserve-3d;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.yizhi-page-content {
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.yizhi-page-image {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-position: center;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(139, 69, 19, 0.25);
+    transition: transform 0.3s;
+}
+
+.yizhi-page-image:hover {
+    transform: scale(1.02);
+}
+
+.yizhi-page-number {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    color: #8B4513;
+    font-size: 1.2rem;
+    opacity: 0.7;
+}
+
+.yizhi-book-controls {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.yizhi-book-btn {
+    padding: 15px 40px;
+    background: linear-gradient(to right, #FFC87C, #FF8C42);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 20px rgba(139, 69, 19, 0.3);
+    transition: all 0.3s;
+}
+
+.yizhi-book-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(139, 69, 19, 0.4);
+}
+
+.yizhi-book-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 朋友们详情页 */
+#friends-detail {
+    background-image: url('https://www.imgur.la/images/2026/01/18/friend.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* 背景图清晰度过渡区域 */
+.background-gradient-area {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1080px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.background-gradient-area::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(255, 249, 240, 0.3), rgba(255, 249, 240, 0.8), #FFF9F0);
+}
+
+.friends-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    margin-top: 40px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    z-index: 2;
+    padding-bottom: 1200px;
+}
+
+.friend-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(139, 69, 19, 0.15);
+    transition: all 0.4s;
+    border: 3px solid #FFC87C;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+}
+
+.friend-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(139, 69, 19, 0.25);
+}
+
+/* 悬停详情图 */
+.friend-detail-image {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 20px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+    border: 8px solid white;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.friend-detail-image.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+}
+
+.overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.close-detail {
+    position: fixed;
+    top: 40px;
+    right: 40px;
+    width: 50px;
+    height: 50px;
+    background: #FF8C42;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 1001;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s;
+}
+
+.close-detail.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.close-detail:hover {
+    background: #FF6B00;
+    transform: scale(1.1);
+}
+
+.friend-image {
+    width: 250px;
+    height: 250px;
+    border-radius: 15px;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 3px solid #FF8C42;
+}
+
+.friend-name {
+    color: #FF8C42;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.friend-tagline {
+    color: #8B4513;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+/* 杂图集详情页 - A4竖构图处理 */
+.gallery-book-container {
+    width: 100%;
+    max-width: 1000px;
+    height: 800px;
+    margin: 50px auto;
+    position: relative;
+    perspective: 1500px;
+}
+
+.gallery-book-3d {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+}
+
+.gallery-page-3d {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: #FFF9F0;
+    border-radius: 5px 15px 15px 5px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1),
+                inset 0 0 30px rgba(139, 69, 19, 0.05);
+    transform-origin: left center;
+    transition: transform 1.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+    transform-style: preserve-3d;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.gallery-page-content {
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.gallery-page-image {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-position: center;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.gallery-page-number {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    color: #8B4513;
+    font-size: 1.2rem;
+    opacity: 0.7;
+}
+
+.gallery-book-controls {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* 页面人物 */
+.page-character {
+    position: fixed;
+    bottom: 30px;
+    z-index: 50;
+    width: 180px;
+    height: 240px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.page-character:hover {
+    transform: scale(1.05);
+}
+
+.page-character.left {
+    left: 30px;
+}
+
+.page-character.right {
+    right: 30px;
+}
+
+.page-character-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(3px 3px 5px rgba(0, 0, 0, 0.2));
+}
+
+/* 人物气泡 */
+.character-bubble {
+    position: absolute;
+    background: white;
+    border: 3px solid #FF8C42;
+    border-radius: 20px;
+    padding: 15px;
+    font-size: 0.9rem;
+    color: #8B4513;
+    width: 200px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(139, 69, 19, 0.3);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    pointer-events: none;
+    z-index: 60;
+    line-height: 1.4;
+}
+
+.character-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 10px 10px 0;
+    border-style: solid;
+    border-color: #FF8C42 transparent transparent;
+}
+
+.character-bubble.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.left .character-bubble {
+    bottom: 100%;
+    left: 50%;
+    margin-bottom: 15px;
+    transform: translate(-50%, 10px);
+}
+
+.left .character-bubble.show {
+    transform: translate(-50%, 0);
+}
+
+.right .character-bubble {
+    bottom: 100%;
+    right: 50%;
+    margin-bottom: 15px;
+    transform: translate(50%, 10px);
+}
+
+.right .character-bubble.show {
+    transform: translate(50%, 0);
+}
+
+/* 浮动小图标 - 缩小 */
+.floating-icon {
+    position: fixed;
+    z-index: 1;
+    opacity: 0.5;
+    width: 50px;
+    height: 50px;
+    pointer-events: none;
+}
+
+.floating-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* 调整浮动图标的动画位置 */
+.icon-1 { top: 10%; left: 3%; animation: float1 25s ease-in-out infinite; }
+.icon-2 { top: 15%; right: 5%; animation: float2 30s ease-in-out infinite; }
+.icon-3 { bottom: 25%; left: 8%; animation: float3 35s ease-in-out infinite; }
+.icon-4 { bottom: 30%; right: 8%; animation: float4 28s ease-in-out infinite; }
+.icon-5 { top: 35%; left: 10%; animation: float5 32s ease-in-out infinite; }
+.icon-6 { top: 45%; right: 15%; animation: float6 26s ease-in-out infinite; }
+.icon-7 { bottom: 15%; left: 15%; animation: float7 34s ease-in-out infinite; }
+
+/* 底部信息 */
+.footer {
+    background: linear-gradient(135deg, #FFC87C, #FF8C42);
+    color: white;
+    padding: 60px 10% 40px;
+    margin-top: 80px;
+    border-radius: 40px 40px 0 0;
+    position: relative;
+    z-index: 3;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-section h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #8B4513;
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    color: #8B4513;
+    font-size: 1.5rem;
+    transition: transform 0.3s;
+}
+
+.social-links a:hover {
+    transform: scale(1.3);
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 2px solid rgba(139, 69, 19, 0.2);
+    color: #8B4513;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float1 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(20px, -25px) rotate(90deg); }
+    50% { transform: translate(35px, 0) rotate(180deg); }
+    75% { transform: translate(20px, 25px) rotate(270deg); }
+}
+
+@keyframes float2 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(-25px, -20px) rotate(120deg); }
+    66% { transform: translate(25px, 20px) rotate(240deg); }
+}
+
+@keyframes float3 {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(20px, -15px); }
+    40% { transform: translate(15px, 20px); }
+    60% { transform: translate(-20px, 15px); }
+    80% { transform: translate(-10px, -20px); }
+}
+
+@keyframes float4 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(-20px, -10px) rotate(90deg); }
+    50% { transform: translate(-10px, 20px) rotate(180deg); }
+    75% { transform: translate(20px, 15px) rotate(270deg); }
+}
+
+@keyframes float5 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(15px, -20px) scale(1.05); }
+}
+
+@keyframes float6 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(-15px, 20px) rotate(180deg); }
+}
+
+@keyframes float7 {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(20px, -10px); }
+    50% { transform: translate(10px, 20px); }
+    75% { transform: translate(-15px, 10px); }
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+    .yizhi-book-container, .gallery-book-container {
+        height: 600px;
+    }
+    
+    .page-character {
+        width: 150px;
+        height: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .menu-title {
+        font-size: 2.8rem;
+    }
+    
+    .module-entries {
+        grid-template-columns: 1fr;
+    }
+    
+    .detail-title {
+        font-size: 2.5rem;
+    }
+    
+    .yizhi-book-container, .gallery-book-container {
+        height: 500px;
+    }
+    
+    .page-character {
+        display: none;
+    }
+    
+    .friends-grid {
+        max-width: 100%;
+        padding-bottom: 800px;
+    }
+    
+    .friend-image {
+        width: 200px;
+        height: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .yizhi-book-container, .gallery-book-container {
+        height: 400px;
+    }
+    
+    .friends-grid {
+        padding-bottom: 600px;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- 主菜单页面 -->
+<div class="main-menu" id="main-menu">
+    <h1 class="menu-title rounded-font">欢迎来到NOMNOW的世界</h1>
+    <div class="module-entries">
+        <!-- 一芝模块入口 -->
+        <div class="module-entry" id="enter-yizhi">
+            <img src="https://www.imgur.la/images/2026/01/18/ec3c3151586a5ac51cd4d03faea1c4fc.jpg"
+                 alt="一芝预览" class="module-thumbnail">
+            <div class="module-preview">
+                <h2 class="rounded-font">🍞 一芝 · 肉松面包小猫</h2>
+                <p>探索一芝从面包到小猫的神奇故事</p>
+                <button class="enter-btn">进入探索</button>
+            </div>
+        </div>
+
+        <!-- 朋友们模块入口 -->
+        <div class="module-entry" id="enter-friends">
+            <img src="https://www.imgur.la/images/2026/01/18/suo02.jpg"
+                 alt="朋友们预览" class="module-thumbnail">
+            <div class="module-preview">
+                <h2 class="rounded-font">🎨 一芝和它的朋友们</h2>
+                <p>认识一芝的六个好朋友，一起听听它们的故事。</p>
+                <button class="enter-btn">认识朋友们</button>
+            </div>
+        </div>
+
+        <!-- 杂图集模块入口 -->
+        <div class="module-entry" id="enter-gallery">
+            <img src="https://www.imgur.la/images/2026/01/18/suo03.jpg"
+                 alt="杂图集预览" class="module-thumbnail">
+            <div class="module-preview">
+                <h2 class="rounded-font">📖 个人杂图堆放</h2>
+                <p>翻看我的个人创作</p>
+                <button class="enter-btn">开始翻阅</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 一芝详情页 -->
+<div class="detail-page" id="yizhi-detail">
+    <button class="back-btn" data-back="main-menu">
+        <i class="fas fa-arrow-left"></i>
+        <span>返回主菜单</span>
+    </button>
+    
+    <div class="detail-header">
+        <h1 class="detail-title rounded-font">🍞 一芝 · 肉松面包小猫</h1>
+        <p class="detail-subtitle rounded-font">一只从面包店诞生的温暖小猫，带着甜蜜的梦想</p>
+    </div>
+    
+    <div class="yizhi-story">
+        <h2 style="color: #FF8C42; margin-bottom: 20px;">一芝诞生的故事</h2>
+        <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 20px;">
+            在面包店的角落，有一块被遗忘的肉松面包。它不像其他面包那样被精心装饰，也没有华丽的包装，甚至出现了一些小小的错误，只是静静地躺在那里，每天感受着从窗户洒进来的温暖阳光。
+        </p>
+        <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 20px;">
+            经过了七七四十九天的阳光照射，这块面包吸收了足够的温暖与甜蜜。在一个满月的夜晚，当最后一道月光照在它身上时，奇迹发生了——面包开始微微颤动，发出柔和的金色光芒，然后慢慢地，慢慢地，变成了一只橘色的小猫。
+        </p>
+        <p style="font-size: 1.2rem; line-height: 1.8;">
+            这就是一芝的诞生。它的毛发有着肉松般的质感，在阳光下会闪烁金色的光泽；总是充满好奇，期待新一天的冒险；尾巴上还保留着一小撮面包的焦糖色，那是它作为面包的印记，因为耳朵上有个洞，所以经常左耳进右耳出，不着边际。一芝最喜欢和好朋友鸡蛋先生一起躺在阳光下打盹，作为独一无二的存在，一芝的梦想找到自己的同类。
+        </p>
+    </div>
+    
+    <div class="yizhi-book-container">
+        <div class="yizhi-book-3d" id="yizhi-book-3d">
+            <!-- 3D书页将通过JavaScript动态生成 -->
+        </div>
+    </div>
+    
+    <div class="yizhi-book-controls">
+        <button class="yizhi-book-btn" id="yizhi-prev-page">
+            <i class="fas fa-chevron-left"></i>
+            <span>上一页</span>
+        </button>
+        <span style="display: flex; align-items: center; color: #8B4513; font-size: 1.2rem;">
+            第 <span id="yizhi-current-page">1</span> 页 / 共 <span id="yizhi-total-pages">7</span> 页
+        </span>
+        <button class="yizhi-book-btn" id="yizhi-next-page">
+            <span>下一页</span>
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+</div>
+
+<!-- 朋友们详情页 -->
+<div class="detail-page" id="friends-detail">
+    <button class="back-btn" data-back="main-menu">
+        <i class="fas fa-arrow-left"></i>
+        <span>返回主菜单</span>
+    </button>
+    
+    <div class="detail-header">
+        <h1 class="detail-title rounded-font">🎨 一芝和它的朋友们</h1>
+        <p class="detail-subtitle rounded-font">六个独特的伙伴，每只都有属于自己的故事</p>
+    </div>
+    
+    <!-- 悬停详情图容器 -->
+    <div class="overlay" id="friend-overlay"></div>
+    <img src="" alt="朋友详情图" class="friend-detail-image" id="friend-detail-image">
+    <div class="close-detail" id="close-detail"></div>
+    
+    <div class="friends-grid">
+        <!-- 猕猴桃桃 -->
+        <div class="friend-card" data-detail-img="https://www.imgur.la/images/2026/01/18/7.png">
+            <img src="https://www.imgur.la/images/2026/01/18/7.png"
+                 alt="猕猴桃桃" class="friend-image">
+            <h3 class="friend-name rounded-font">猕猴桃桃</h3>
+            <p class="friend-tagline">活力满满的森林游侠</p>
+            <div>
+                <p style="color: #8B4513; text-align: center; line-height: 1.6;">
+                    桃桃是森林里的游侠，原本是一颗香甜的猕猴桃。因为吸收了太多森林的欢笑能量，在一个春天的早晨突然变成了小猴子。
+                </p>
+            </div>
+        </div>
+
+        <!-- 企鹅呆呆 -->
+        <div class="friend-card" data-detail-img="https://www.imgur.la/images/2026/01/18/5.png">
+            <img src="https://www.imgur.la/images/2026/01/18/5.png"
+                 alt="企鹅呆呆" class="friend-image">
+            <h3 class="friend-name rounded-font">企鹅呆呆</h3>
+            <p class="friend-tagline">来自极地的旅客</p>
+            <div>
+                <p style="color: #8B4513; text-align: center; line-height: 1.6;">
+                    呆呆原本生活在冰箱的冷冻层，在一次大扫除中与族群失去联系，被一芝发现并带回了温暖的世界。虽然不适应这里的温度，但在朋友们的陪伴下吊到了有史以来最大的鱼饼干。
+                </p>
+            </div>
+        </div>
+
+        <!-- 香香和苏苏 -->
+        <div class="friend-card" data-detail-img="https://www.imgur.la/images/2026/01/19/xx.png">
+            <img src="https://www.imgur.la/images/2026/01/19/xx.png"
+                 alt="香肠兔姐妹" class="friend-image">
+            <h3 class="friend-name rounded-font">香香 & 苏苏</h3>
+            <p class="friend-tagline">形影不离的早餐搭档</p>
+            <div>
+                <p style="color: #8B4513; text-align: center; line-height: 1.6;">
+                    香香（姐姐）和苏苏（妹妹）是从早餐桌上逃出来的香肠兔子。姐姐总是慢吞吞的，但会照顾调皮的妹妹；妹妹活泼叛逆，经常惹出小麻烦但也带来很多欢乐。
+                </p>
+            </div>
+        </div>
+
+        <!-- 小熊猫苹果 -->
+        <div class="friend-card" data-detail-img="https://www.imgur.la/images/2026/01/18/6.png">
+            <img src="https://www.imgur.la/images/2026/01/18/6.png"
+                 alt="小熊猫苹果" class="friend-image">
+            <h3 class="friend-name rounded-font">小熊猫苹果</h3>
+            <p class="friend-tagline">正义的森林警长</p>
+            <div>
+                <p style="color: #8B4513; text-align: center; line-height: 1.6;">
+                    苹果是一只会红色的小熊猫，卷卷的尾巴会随着奔跑摇晃并感知天气变化，下雨前会变得湿润，晴天时会闪闪发光；如果遇到麻烦请大喊“苹果警长”！
+                </p>
+            </div>
+        </div>
+
+        <!-- 小狗泡芙 -->
+        <div class="friend-card" data-detail-img="https://www.imgur.la/images/2026/01/18/4.png">
+            <img src="https://www.imgur.la/images/2026/01/18/4.png"
+                 alt="小狗泡芙" class="friend-image">
+            <h3 class="friend-name rounded-font">小狗泡芙</h3>
+            <p class="friend-tagline">一紧张就露馅的泡芙狗狗</p>
+            <div>
+                <p style="color: #8B4513; text-align: center; line-height: 1.6;">
+                    泡芙是从甜品店烤箱里诞生的。店主忘记设置时间，结果烤箱里的泡芙烤了太久，反而获得了生命，变成了这只外酥里嫩的小狗。
+                </p>
+            </div>
+        </div>
+
+        <!-- 蛋糕卷熊猫（新增） -->
+        <div class="friend-card" data-detail-img="https://www.imgur.la/images/2026/01/18/3.png">
+            <img src="https://www.imgur.la/images/2026/01/18/3.png"
+                 alt="蛋糕卷熊猫" class="friend-image">
+            <h3 class="friend-name rounded-font">蛋糕熊猫卷</h3>
+            <p class="friend-tagline">甜品界的大明星</p>
+            <div>
+                <p style="color: #8B4513; text-align: center; line-height: 1.6;">
+                    熊猫卷是炙手可热的畅销明星，为了保证上镜，每天都严格进行形象管理，烟熏妆是它的杀手锏。它身体由柔软的蛋糕卷构成，内层是甜美的奶油，和白熊卷是死敌，听说对方知道它不为人知的秘密。
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 背景图渐变区域 -->
+    <div class="background-gradient-area"></div>
+</div>
+
+<!-- 杂图集详情页 -->
+<div class="detail-page" id="gallery-detail">
+    <button class="back-btn" data-back="main-menu">
+        <i class="fas fa-arrow-left"></i>
+        <span>返回主菜单</span>
+    </button>
+    
+    <div class="detail-header">
+        <h1 class="detail-title rounded-font">📖 个人杂图堆放</h1>
+        <p class="detail-subtitle rounded-font">翻动书页探索我的创作杂记</p>
+    </div>
+    
+    <div class="gallery-book-container">
+        <div class="gallery-book-3d" id="gallery-book-3d">
+            <!-- 3D书页将通过JavaScript动态生成 -->
+        </div>
+    </div>
+    
+    <div class="gallery-book-controls">
+        <button class="yizhi-book-btn" id="gallery-prev-page">
+            <i class="fas fa-chevron-left"></i>
+            <span>上一页</span>
+        </button>
+        <span style="display: flex; align-items: center; color: #8B4513; font-size: 1.2rem;">
+            第 <span id="gallery-current-page">1</span> 页 / 共 <span id="gallery-total-pages">8</span> 页
+        </span>
+        <button class="yizhi-book-btn" id="gallery-next-page">
+            <span>下一页</span>
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+</div>
+
+<!-- 底部信息 -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3 class="rounded-font">关于创作者</h3>
+            <p>王老橘，广美动画在读，专注于创造温暖治愈的甜品系角色和故事。</p>
+            <p>擅长数字绘画、角色设计和故事板创作，希望通过作品传递甜蜜与温暖。</p>
+        </div>
+        
+        <div class="footer-section">
+            <h3 class="rounded-font">联系方式</h3>
+            <p><i class="fas fa-envelope"></i> 1720405269@qq.com</p>
+            <p><i class="fas fa-phone"></i> +86 18029761637/19066321537</p>
+            <p><i class="fas fa-map-marker-alt"></i> 中国 · 广东广州</p>
+        </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="copyright">
+        <p>© 2026 王老橘 | NOMNOW | 本页面所有角色与设计均为原创作品（杂图为二创作品）</p>
+    </div>
+</footer>
+
+<!-- 左下角人物 -->
+<div class="page-character left">
+    <div class="character-bubble">点击了解更多关于一芝和它的朋友们</div>
+    <img src="https://www.imgur.la/images/2026/01/18/people_L.png" alt="左侧人物" class="page-character-img">
+</div>
+
+<!-- 右下角人物 -->
+<div class="page-character right">
+    <div class="character-bubble">看完可不要爱上我</div>
+    <img src="https://www.imgur.la/images/2026/01/18/people_R.png" alt="右侧人物" class="page-character-img">
+</div>
+
+<!-- 浮动小元素 -->
+<div class="floating-icon icon-1">
+    <img src="https://www.imgur.la/images/2026/01/18/14db6a4d209e119fd.png" alt="装饰图标">
+</div>
+
+<div class="floating-icon icon-2">
+    <img src="https://www.imgur.la/images/2026/01/18/2.png" alt="装饰图标">
+</div>
+
+<div class="floating-icon icon-3">
+    <img src="https://www.imgur.la/images/2026/01/18/3.png" alt="装饰图标">
+</div>
+
+<div class="floating-icon icon-4">
+    <img src="https://www.imgur.la/images/2026/01/18/4.png" alt="装饰图标">
+</div>
+
+<div class="floating-icon icon-5">
+    <img src="https://www.imgur.la/images/2026/01/18/5.png" alt="装饰图标">
+</div>
+
+<div class="floating-icon icon-6">
+    <img src="https://www.imgur.la/images/2026/01/18/6.png" alt="装饰图标">
+</div>
+
+<div class="floating-icon icon-7">
+    <img src="https://www.imgur.la/images/2026/01/18/7.png" alt="装饰图标">
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // 页面导航管理
+    const mainMenu = document.getElementById('main-menu');
+    const yizhiDetail = document.getElementById('yizhi-detail');
+    const friendsDetail = document.getElementById('friends-detail');
+    const galleryDetail = document.getElementById('gallery-detail');
+    const detailPages = [yizhiDetail, friendsDetail, galleryDetail];
+    const backButtons = document.querySelectorAll('.back-btn');
+
+    // 模块入口点击事件
+    document.getElementById('enter-yizhi').addEventListener('click', () => {
+        showPage(yizhiDetail);
+        initYizhiBook3D();
+    });
+
+    document.getElementById('enter-friends').addEventListener('click', () => {
+        showPage(friendsDetail);
+        initFriendsHover();
+    });
+
+    document.getElementById('enter-gallery').addEventListener('click', () => {
+        showPage(galleryDetail);
+        initGalleryBook3D();
+    });
+
+    // 返回按钮事件
+    backButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-back');
+            if (target === 'main-menu') {
+                showPage(mainMenu);
+                closeDetailImage();
+            }
+        });
+    });
+
+    function showPage(page) {
+        mainMenu.style.display = 'none';
+        detailPages.forEach(p => {
+            p.classList.remove('active');
+            p.style.display = 'none';
+        });
+
+        if (page === mainMenu) {
+            mainMenu.style.display = 'block';
+        } else {
+            page.classList.add('active');
+            page.style.display = 'block';
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 人物气泡效果
+    const leftCharacter = document.querySelector('.page-character.left');
+    const rightCharacter = document.querySelector('.page-character.right');
+    const leftBubble = document.querySelector('.left .character-bubble');
+    const rightBubble = document.querySelector('.right .character-bubble');
+
+    leftCharacter.addEventListener('mouseenter', () => {
+        leftBubble.classList.add('show');
+    });
+
+    leftCharacter.addEventListener('mouseleave', () => {
+        leftBubble.classList.remove('show');
+    });
+
+    rightCharacter.addEventListener('mouseenter', () => {
+        rightBubble.classList.add('show');
+    });
+
+    rightCharacter.addEventListener('mouseleave', () => {
+        rightBubble.classList.remove('show');
+    });
+
+    // 朋友详情悬停效果
+    let friendCards = [];
+    let detailImage = null;
+    let overlay = null;
+    let closeBtn = null;
+
+    function initFriendsHover() {
+        friendCards = document.querySelectorAll('.friend-card');
+        detailImage = document.getElementById('friend-detail-image');
+        overlay = document.getElementById('friend-overlay');
+        closeBtn = document.getElementById('close-detail');
+
+        friendCards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const imgSrc = card.getAttribute('data-detail-img');
+                if (imgSrc) {
+                    showDetailImage(imgSrc);
+                }
+            });
+        });
+
+        closeBtn.addEventListener('click', closeDetailImage);
+        overlay.addEventListener('click', closeDetailImage);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeDetailImage();
+            }
+        });
+    }
+
+    function showDetailImage(imgSrc) {
+        detailImage.src = imgSrc;
+        detailImage.classList.add('show');
+        overlay.classList.add('show');
+        closeBtn.classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeDetailImage() {
+        detailImage.classList.remove('show');
+        overlay.classList.remove('show');
+        closeBtn.classList.remove('show');
+        document.body.style.overflow = '';
+    }
+
+    // 一芝3D翻书效果实现
+    function initYizhiBook3D() {
+        const book3D = document.getElementById('yizhi-book-3d');
+        const prevBtn = document.getElementById('yizhi-prev-page');
+        const nextBtn = document.getElementById('yizhi-next-page');
+        const currentPageSpan = document.getElementById('yizhi-current-page');
+        const totalPagesSpan = document.getElementById('yizhi-total-pages');
+
+        // 替换为一芝的7张图片
+        const images = [
+            'https://www.imgur.la/images/2026/01/18/book1.jpg',
+            'https://www.imgur.la/images/2026/01/18/book2.jpg',
+            'https://www.imgur.la/images/2026/01/18/book3.jpg',
+            'https://www.imgur.la/images/2026/01/18/book5-2.jpg',
+            'https://www.imgur.la/images/2026/01/18/book6.jpg',
+            'https://www.imgur.la/images/2026/01/18/book7.jpg',
+            'https://www.imgur.la/images/2026/01/18/book8-1.jpg'
+        ];
+
+        let currentPageIndex = 0;
+        const totalPages = images.length;
+        totalPagesSpan.textContent = totalPages;
+
+        function createPages() {
+            book3D.innerHTML = '';
+            images.forEach((imgSrc, index) => {
+                const page = document.createElement('div');
+                page.className = 'yizhi-page-3d';
+                page.dataset.index = index;
+
+                const zOffset = (totalPages - index - 1) * 2;
+                if (index === currentPageIndex) {
+                    page.style.transform = `rotateY(0deg) translateZ(${zOffset}px)`;
+                    page.style.zIndex = totalPages - index;
+                } else if (index < currentPageIndex) {
+                    page.style.transform = `rotateY(-180deg) translateZ(${zOffset}px)`;
+                    page.style.zIndex = index;
+                } else {
+                    page.style.transform = `rotateY(0deg) translateZ(${zOffset}px)`;
+                    page.style.zIndex = totalPages - index;
+                }
+
+                page.innerHTML = `
+                    <div class="yizhi-page-content">
+                        <img src="${imgSrc}" alt="一芝图集 ${index + 1}" class="yizhi-page-image">
+                        <div class="yizhi-page-number">${index + 1}</div>
+                    </div>
+                `;
+
+                page.addEventListener('click', (e) => {
+                    const rect = page.getBoundingClientRect();
+                    const clickX = e.clientX - rect.left;
+                    const pageWidth = rect.width;
+
+                    if (index === currentPageIndex) {
+                        if (clickX > pageWidth * 0.7 && currentPageIndex < totalPages - 1) {
+                            nextPage();
+                        }
+                        else if (clickX < pageWidth * 0.3 && currentPageIndex > 0) {
+                            prevPage();
+                        }
+                    }
+                });
+
+                book3D.appendChild(page);
+            });
+            updateControls();
+        }
+
+        function nextPage() {
+            if (currentPageIndex < totalPages - 1) {
+                currentPageIndex++;
+                updateBook();
+            }
+        }
+
+        function prevPage() {
+            if (currentPageIndex > 0) {
+                currentPageIndex--;
+                updateBook();
+            }
+        }
+
+        function updateBook() {
+            const pages = document.querySelectorAll('.yizhi-page-3d');
+            pages.forEach((page, index) => {
+                const pageIndex = parseInt(page.dataset.index);
+                const zOffset = (totalPages - pageIndex - 1) * 2;
+
+                if (pageIndex === currentPageIndex) {
+                    page.style.transform = `rotateY(0deg) translateZ(${zOffset}px)`;
+                    page.style.zIndex = totalPages - pageIndex;
+                } else if (pageIndex < currentPageIndex) {
+                    page.style.transform = `rotateY(-180deg) translateZ(${zOffset}px)`;
+                    page.style.zIndex = pageIndex;
+                } else {
+                    page.style.transform = `rotateY(0deg) translateZ(${zOffset}px)`;
+                    page.style.zIndex = totalPages - pageIndex;
+                }
+            });
+            updateControls();
+        }
+
+        function updateControls() {
+            currentPageSpan.textContent = currentPageIndex + 1;
+            prevBtn.disabled = currentPageIndex === 0;
+            nextBtn.disabled = currentPageIndex === totalPages - 1;
+        }
+
+        prevBtn.addEventListener('click', prevPage);
+        nextBtn.addEventListener('click', nextPage);
+
+        document.addEventListener('keydown', (e) => {
+            if (yizhiDetail.classList.contains('active')) {
+                if (e.key === 'ArrowRight') {
+                    nextPage();
+                } else if (e.key === 'ArrowLeft') {
+                    prevPage();
+                }
+            }
+        });
+
+        createPages();
+    }
+
+    // 杂图集3D翻书效果实现
+    function initGalleryBook3D() {
+        const book3D = document.getElementById('gallery-book-3d');
+        const prevBtn = document.getElementById('gallery-prev-page');
+        const nextBtn = document.getElementById('gallery-next-page');
+        const currentPageSpan = document.getElementById('gallery-current-page');
+        const totalPagesSpan = document.getElementById('gallery-total-pages');
+
+        // 替换为杂图集的8张图片
+        const images = [
+            'https://www.imgur.la/images/2026/01/18/p1.jpg',
+            'https://www.imgur.la/images/2026/01/18/p2.jpg',
+            'https://www.imgur.la/images/2026/01/18/p3.jpg',
+            'https://www.imgur.la/images/2026/01/18/p4.jpg',
+            'https://www.imgur.la/images/2026/01/18/p5.jpg',
+            'https://www.imgur.la/images/2026/01/18/p6.jpg',
+            'https://www.imgur.la/images/2026/01/18/p7.jpg',
+            'https://www.imgur.la/images/2026/01/18/p8.jpg'
+        ];
+
+        let currentPageIndex = 0;
+        const totalPages = images.length;
+        totalPagesSpan.textContent = totalPages;
+
+        function createPages() {
+            book3D.innerHTML = '';
+            images.forEach((imgSrc, index) => {
+                const page = document.createElement('div');
+                page.className = 'gallery-page-3d';
+                page.dataset.index = index;
+
+                const zOffset = (totalPages - index - 1) * 2;
+                if (index === currentPageIndex) {
+                    page.style.transform = `rotateY(0deg) translateZ(${zOffset}px)`;
+                    page.style.zIndex = totalPages - index;
+                } else if (index < currentPageIndex) {
+                    page.style.transform = `rotateY(-180deg) translateZ(${zOffset}px)`;
+                    page.style.zIndex = index;
+                } else {
+                    page.style.transform = `rotateY(0deg) translateZ(${zOffset}px)`;
+                    page.style.zIndex = totalPages - index;
+                }
+
+                page.innerHTML = `
+                    <div class="gallery-page-content">
+                        <img src="${imgSrc}" alt="创作杂图 ${index + 1}" class="gallery-page-image">
+                        <div class="gallery-page-number">${index + 1}</div>
+                    </div>
+                `;
+
+                page.addEventListener('click', (e) => {
+                    const rect = page.getBoundingClientRect();
+                    const clickX = e.clientX - rect.left;
+                    const pageWidth = rect.width;
+
+                    if (index === currentPageIndex) {
+                        if (clickX > pageWidth * 0.7 && currentPageIndex < totalPages - 1) {
+                            nextPage();
+                        }
+                        else if (clickX < pageWidth * 0.3 && currentPageIndex > 0) {
+                            prevPage();
+                        }
+                    }
+                });
+
+                book3D.appendChild(page);
+            });
+            updateControls();
+        }
+
+        function nextPage() {
+            if (currentPageIndex < totalPages - 1) {
+                currentPageIndex++;
+                updateBook();
+            }
+        }
+
+        function prevPage() {
+            if (currentPageIndex > 0) {
+                currentPageIndex--;
+                updateBook();
+            }
+        }
+
+        function updateBook() {
+            const pages = document.querySelectorAll('.gallery-page-3d');
+            pages.forEach((page, index) => {
+                const pageIndex = parseInt(page.dataset.index);
+                const zOffset = (totalPages - pageIndex - 1) * 2;
+
+                if (pageIndex === currentPageIndex) {
+                    page.style.transform = `rotateY(0deg) translateZ(${zOffset}px)`;
+                    page.style.zIndex = totalPages - pageIndex;
+                } else if (pageIndex < currentPageIndex) {
+                    page.style.transform = `rotateY(-180deg) translateZ(${zOffset}px)`;
+                    page.style.zIndex = pageIndex;
+                } else {
+                    page.style.transform = `rotateY(0deg) translateZ(${zOffset}px)`;
+                    page.style.zIndex = totalPages - pageIndex;
+                }
+            });
+            updateControls();
+        }
+
+        function updateControls() {
+            currentPageSpan.textContent = currentPageIndex + 1;
+            prevBtn.disabled = currentPageIndex === 0;
+            nextBtn.disabled = currentPageIndex === totalPages - 1;
+        }
+
+        prevBtn.addEventListener('click', prevPage);
+        nextBtn.addEventListener('click', nextPage);
+
+        document.addEventListener('keydown', (e) => {
+            if (galleryDetail.classList.contains('active')) {
+                if (e.key === 'ArrowRight') {
+                    nextPage();
+                } else if (e.key === 'ArrowLeft') {
+                    prevPage();
+                }
+            }
+        });
+
+        createPages();
+    }
+
+    showPage(mainMenu);
+});
+</script>
+</body>
+</html>
